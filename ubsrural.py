@@ -1,8 +1,4 @@
 # Projeto UBS Rural
-
-# Classe e listas de filas (Deyvison e Henrique)
-#  
-# - classe com variáveis 'nome', 'idade', e 'condicao'
 class Paciente:
     def __init__(self, nome, idade, condicao):
         self.nome = nome
@@ -12,18 +8,13 @@ class Paciente:
     def apresentar(self):
         return f"Nome: {self.nome} - Idade: {self.idade} anos - Condição: {self.condicao}"
 
-# - duas listas vazias, uma da fila prioritária e a outra fila comum
 fila_prioritaria = []
 fila_comum = []
 
-# Lógica das funcionalidades (Felipe e Wesllen):
-
-# - Função mandar paciente para a lista de espera com verificação 
-#   se idade >= 60 ou condicao for gestante -> fila prioritária;
-#   senão -> fila comum.
 def adicionarPacienteNasListas():
     def cadastrarPacientes():
         print("Cadastro de pacientes:")
+
         while True:
             nome = input("digite o nome: ").strip().title()
             nome_sem_espaco = nome.replace(" ", "")
@@ -36,6 +27,7 @@ def adicionarPacienteNasListas():
                 print("Erro: O nome não pode conter números ou símbolos especiais.")
             else:
                 break
+
         while True:
             try:
                 idade = int(input("Digite a idade: "))
@@ -44,6 +36,7 @@ def adicionarPacienteNasListas():
                 print("Erro: A idade precisa ser entre 0 e 130.")
             except ValueError:
                 print("Erro: Entrada inválida. Por favor, digite apenas número inteiros para a idade.")
+        
         while True:
             condicao = input("digite a condição: ").strip().lower()
             if condicao in ("gestante", "nenhum"):
@@ -53,8 +46,6 @@ def adicionarPacienteNasListas():
         return [nome, idade, condicao]
 
     pessoa = cadastrarPacientes()
-    
-
     if pessoa[1] >= 60 or pessoa[2].lower() == "gestante":
         paciente = Paciente(pessoa[0], pessoa[1], pessoa[2])
         fila_prioritaria.append(paciente)
@@ -63,9 +54,7 @@ def adicionarPacienteNasListas():
         paciente = Paciente(pessoa[0], pessoa[1], pessoa[2])
         fila_comum.append(paciente)
         print(f"{pessoa[0]} entrou na fila comum")
-        
-# - Função chamar pacientes na lista de prioridade primeiro, senão, chama fila comum. 
-#   Se não tiver ninguém nas listas, não chama ninguém.
+
 def chamarProximoPaciente(fila_prioritaria, fila_comum):
     if fila_prioritaria:
         proximoPaciente = fila_prioritaria[0]
@@ -80,10 +69,6 @@ def chamarProximoPaciente(fila_prioritaria, fila_comum):
     else:
         print("Não há mais pacientes!")
 
-
-# Testes / simulação (Iago e Eduardo)
-#
-# - testar possiblidades de erro para soluções
 def exibirMenu():
     while True:
         print("\nmenu de funcionalidades: ")
