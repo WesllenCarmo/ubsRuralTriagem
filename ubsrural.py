@@ -87,7 +87,7 @@ def exibirMenu():
             print("Fila de pacientes:\n")
             print("Prioritarios:")
             for i, pessoa in enumerate(fila_prioritaria, start=1):
-                print(f"{i} - Nome: {pessoa.nome}, Idade: {pessoa.idade}, Dondição: {pessoa.condicao}")
+                print(f"{i} - Nome: {pessoa.nome}, Idade: {pessoa.idade}, Condição: {pessoa.condicao}")
             print("\nNão Prioritarios:")
             for i, pessoa in enumerate(fila_comum, start=len(fila_prioritaria)+1):
                 print(f"{i} - Nome: {pessoa.nome}, Idade: {pessoa.idade}, Condição: {pessoa.condicao}")
