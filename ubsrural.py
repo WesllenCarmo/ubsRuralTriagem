@@ -6,17 +6,19 @@ class Paciente:
         self.condicao = condicao
 
     def apresentar(self):
-        return f"Nome: {self.nome} - Idade: {self.idade} anos - Condição: {self.condicao}"
+        return f"Nome: {self.nome} | Idade: {self.idade} anos | Condição: {self.condicao} |"
 
 fila_prioritaria = []
 fila_comum = []
 
-def adicionarPacienteNasListas():
-    def cadastrarPacientes():
+COND_IDADE = 60
+CONDICIONAIS = ["gestante", "gravida", "diabetico"]
+
+def cadastrarPacientes():
         print("Cadastro de pacientes:")
 
         while True:
-            nome = input("digite o nome: ").strip().title()
+            nome = input("Digite o nome: ").strip().title()
             nome_sem_espaco = nome.replace(" ", "")
 
             if not nome:
@@ -38,22 +40,28 @@ def adicionarPacienteNasListas():
                 print("Erro: Entrada inválida. Por favor, digite apenas número inteiros para a idade.")
         
         while True:
-            condicao = input("digite a condição: ").strip().lower()
-            if condicao in ("gestante", "nenhum"):
+            condicao = input("Digite a condição: ").strip().lower()
+            if condicao in CONDICIONAIS:
                 break
-            print("Erro: Por favor, digite sua condicao correta (gestante ou nenhum)")
+            elif condicao == "nenhuma":
+                break
+            print("Erro: Por favor, digite sua condicao correta (Exemplo: gestante, nenhuma, etc).")
 
         return [nome, idade, condicao]
 
+
+def adicionarPacienteNasListas():
+
     pessoa = cadastrarPacientes()
-    if pessoa[1] >= 60 or pessoa[2].lower() == "gestante":
+
+    if pessoa[1] >= COND_IDADE or pessoa[2].lower() in CONDICIONAIS:
         paciente = Paciente(pessoa[0], pessoa[1], pessoa[2])
         fila_prioritaria.append(paciente)
-        print(f"{pessoa[0]} entrou na fila prioritária")
+        print(f"\nInfo: {pessoa[0]} entrou na fila prioritária.")
     else:
         paciente = Paciente(pessoa[0], pessoa[1], pessoa[2])
         fila_comum.append(paciente)
-        print(f"{pessoa[0]} entrou na fila comum")
+        print(f"\nInfo: {pessoa[0]} entrou na fila comum.")
 
 def chamarProximoPaciente(fila_prioritaria, fila_comum):
     if fila_prioritaria:
@@ -69,30 +77,32 @@ def chamarProximoPaciente(fila_prioritaria, fila_comum):
     else:
         print("Não há mais pacientes!")
 
+def mostrarPacientes():
+    print("Fila de pacientes:\n")
+    print("Prioritarios:")
+    for i, pessoa in enumerate(fila_prioritaria, start=1):
+        print(f"{i} - Nome: {pessoa.nome} | Idade: {pessoa.idade} | Condição: {pessoa.condicao} |")
+    print("\nNão Prioritarios:")
+    for i, pessoa in enumerate(fila_comum, start=len(fila_prioritaria)+1):
+        print(f"{i} - Nome: {pessoa.nome} | Idade: {pessoa.idade} | Condição: {pessoa.condicao} |")    
+
 def exibirMenu():
     while True:
-        print("\nmenu de funcionalidades: ")
-        print("1: cadastrar")
-        print("2: mostrar fila")
-        print("3: proximo paciente da fila")
-        print("0: sair\n")
-        comando = input("digite o que deseja fazer: ")
-        print("\n")
+
+        print("\n=====================================\n")
+        print("Menu:\n1: Cadastrar\n2: Mostrar fila\n3: Proximo paciente\n0: Sair\n")
+        comando = input("Digite o que deseja fazer: ")
+        print("\n=====================================\n")
 
         if comando == "0":
             break
         elif comando == "1":
             adicionarPacienteNasListas()
         elif comando == "2":
-            print("Fila de pacientes:\n")
-            print("Prioritarios:")
-            for i, pessoa in enumerate(fila_prioritaria, start=1):
-                print(f"{i} - Nome: {pessoa.nome}, Idade: {pessoa.idade}, Dondição: {pessoa.condicao}")
-            print("\nNão Prioritarios:")
-            for i, pessoa in enumerate(fila_comum, start=len(fila_prioritaria)+1):
-                print(f"{i} - Nome: {pessoa.nome}, Idade: {pessoa.idade}, Condição: {pessoa.condicao}")
+            mostrarPacientes()
         elif comando == "3":
             chamarProximoPaciente(fila_prioritaria, fila_comum)
         else:
-            print("opção invalida. tente novamente.")
+            print("Opção invalida. Tente novamente.")
+
 exibirMenu()
